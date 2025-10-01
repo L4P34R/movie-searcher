@@ -1,0 +1,103 @@
+:root {
+  color-scheme: light dark;
+  --bg: #0b0b0c;
+  --bg-light: #ffffff;
+  --text: #eaeaea;
+  --text-dark: #222;
+  --primary: #4f46e5;
+  --muted: #8a8a8a;
+  --card: #151518;
+  --card-light: #f5f6f8;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.light body {
+  background: var(--bg-light);
+  color: var(--text-dark);
+}
+
+.container { max-width: 960px; margin: 0 auto; padding: 24px; }
+.header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 0; margin-bottom: 16px;
+}
+.brand { font-weight: 700; font-size: 1.25rem; text-decoration: none; }
+
+.row { display: flex; gap: 12px; flex-wrap: wrap; }
+
+.card {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 12px;
+  width: 180px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.light .card { background: var(--card-light); }
+
+.card img {
+  width: 100%;
+  height: 270px;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #222;
+}
+
+button, input, select {
+  font: inherit;
+  border-radius: 8px;
+  border: 1px solid #3a3a3a;
+  padding: 10px 12px;
+}
+
+button {
+  background: var(--primary);
+  color: white;
+  cursor: pointer;
+  border: none;
+}
+button.ghost {
+  background: transparent;
+  border: 1px solid var(--muted);
+  color: inherit;
+}
+button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.input, .select {
+  background: transparent;
+  color: inherit;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.helper { color: var(--muted); font-size: 0.9rem; }
+
+.details {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+.details img {
+  width: 100%;
+  border-radius: 12px;
+}
+@media (max-width: 720px) {
+  .details { grid-template-columns: 1fr; }
+}
